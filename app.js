@@ -55,5 +55,5 @@ $("sortSelect").onchange=e=>{sortMode=e.target.value;render()};
 $("exploreBtn").onclick=()=>document.querySelector(".list-head").scrollIntoView({behavior:"smooth"});
 $("homeBtn").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 $("backTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
-fetch("/data/kgs-catalogue.json").then(r=>r.json()).then(db=>{DB=db;renderFeatured();render();$("sourceNote").textContent=`${db.catalogue_count} catalogue entries compiled from the KGS snapshots you supplied. ${db.disclaimer}`;}).catch(()=>{$("courseGrid").innerHTML="<p>Course data could not be loaded. Please refresh.</p>";});
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+fetch("kgs-catalogue.json").then(r=>r.json()).then(db=>{DB=db;renderFeatured();render();$("sourceNote").textContent=`${db.catalogue_count} catalogue entries compiled from the KGS snapshots you supplied. ${db.disclaimer}`;}).catch(()=>{$("courseGrid").innerHTML="<p>Course data could not be loaded. Please refresh.</p>";});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
